@@ -1,1 +1,1 @@
-# Active-Directory-Defense-Attack-Lab-Wazuh-SIEM-
+# 🛡️ Web Application Firewall (WAF) Lab - ModSecurity & OWASP CRS
