@@ -1,125 +1,135 @@
-# 🛡️ Active Directory Defense & Attack Lab with Wazuh SIEM & Sysmon
+# 🛡️ Lab Purple Team: Ataque e Defesa no Active Directory com Wazuh SIEM
 
-![Wazuh](https://shields.io)
-![Windows Server](https://shields.io)
-![Kali Linux](https://shields.io)
-![MITRE ATT&CK](https://shields.io)
-
-Laboratório prático de **Purple Team (Blue Team + Red Team)** focado na construção, monitoramento, detecção e endurecimento (*hardening*) de um ambiente corporativo **Microsoft Active Directory** utilizando **Wazuh SIEM 5.0.0** e **Sysmon**.
-
-O objetivo do projeto é simular ataques reais contra identidades de domínio a partir de uma máquina **Kali Linux**, realizar a triagem forense e correlação de eventos no **Wazuh** mapeados ao **MITRE ATT&CK**, aplicar políticas de mitigação via **GPO (Group Policy Objects)** e validar o bloqueio das ameaças.
+Laboratório prático que demonstra como ataques reais contra um ambiente corporativo Microsoft Active Directory são executados, detectados em tempo real por um SIEM (Wazuh) e mitigados através de políticas de segurança (GPO).
 
 ---
 
-## 🏗️ Arquitetura do Laboratório
+## ⚠️ Aviso Ético e Legal
 
-Todas as máquinas virtuais operam em uma sub-rede isolada (`NatNetwork - 10.0.2.0/24`) no Oracle VirtualBox:
+Este projeto foi desenvolvido para fins estritamente educacionais e de estudo em cibersegurança defensiva e ofensiva. O objetivo é compreender o funcionamento de vetores de ataque em ambientes Windows para estruturar regras de monitoramento e defesas eficazes.
 
-| Máquina Virtual | Sistema Operacional | IP | Papel no Ambiente |
-| :--- | :--- | :--- | :--- |
-| **`DC01`** | Windows Server 2022 | `10.0.2.15` | Domain Controller (`corp.local`), DNS, Agente Wazuh + Sysmon |
-| **`Wazuh Server`** | Linux (OVA Oficial) | `10.0.2.4` | Wazuh Manager, Indexer & Dashboard (`5.0.0`) |
-| **`Attacker`** | Kali Linux | `10.0.2.5` | Estação ofensiva (`NetExec`, `Impacket`) |
+Não utilize as técnicas ou ferramentas aqui documentadas em sistemas ou redes sem autorização explícita. O autor não se responsabiliza pelo mau uso das informações aqui contidas.
 
 ---
 
-## ⚙️ 1. Provisionamento e Telemetria (Setup)
+## 📝 Sobre o Projeto
 
-### 1.1. Promoção do Domain Controller (`corp.local`)
-Configuração do Active Directory Domain Services (AD DS) e DNS integrado no `DC01`.
+Este repositório documenta a construção e os testes de segurança de um ambiente corporativo simulado (**Purple Team**). O cenário envolve um controlador de domínio Windows Server (`corp.local`) monitorado via **Wazuh SIEM 5.0.0** e **Sysmon**, submetido a três vetores clássicos de comprometimento de identidade disparados a partir de uma estação **Kali Linux**:
 
-![AD Setup](images/01-ad-domain-controller-setup.png)
+1. **Força Bruta SMB (`MITRE ATT&CK T1110`)**
+2. **Kerberoasting (`MITRE ATT&CK T1558.003`)**
+3. **Dump de Credenciais Remoto / DCSync (`MITRE ATT&CK T1003.006`)**
 
-### 1.2. Estrutura Organizacional e Conta de Serviço (SPN)
-Criação da Unidade Organizacional (`Empresa`), do usuário padrão (`joao`) e da conta de serviço (`linnyker`) associada a um Service Principal Name (`MSSQLSvc/DC01.corp.local:1433`).
-
-![AD Users e SPN](images/02-ad-users-spn-setup.png)
-
-### 1.3. Integração com Wazuh SIEM 5.0.0 e Sysmon
-Ativação das Políticas de Auditoria Avançada (*Kerberos Authentication Service*, *Kerberos Service Ticket Operations* e *Audit Logon*), instalação do **Sysmon** e conexão do **Agente Wazuh** no `DC01`.
-
-![Wazuh Agent Connected](images/03-wazuh-agent-connected.png)
+Para cada cenário, o fluxo segue o ciclo completo: **Exploração -> Detecção e Triagem no SIEM -> Aplicação de Defesa (Hardening) -> Validação do Bloqueio**.
 
 ---
 
-## ⚔️ 2. Cenários de Ataque, Detecção e Mitigação
+## 🛠️ Tecnologias Utilizadas
 
-### 🔴 Cenário 1: Força Bruta SMB (`MITRE ATT&CK T1110`)
+* **SIEM & XDR:** Wazuh 5.0.0 (Manager, Indexer & Dashboard)
+* **Telemetria de Endpoint:** Microsoft Sysmon e Windows Advanced Audit Policy
+* **Ambiente do Alvo:** Windows Server 2022 (Active Directory, DNS, GPO) — IP: `10.0.2.15`
+* **Ambiente do Atacante:** Kali Linux (`NetExec`, `Impacket`) — IP: `10.0.2.5`
+* **Servidor de Monitoramento:** Wazuh OVA Linux — IP: `10.0.2.4`
+* **Virtualização:** Oracle VM VirtualBox
 
-* **Vetor de Ataque:** Tentativas automatizadas de autenticação SMB contra a conta `corp.local\joao` utilizando `NetExec (nxc)`.
-* **Execução:**
-  ```bash
-  nxc smb 10.0.2.15 -u joao -p senhas.txt
-  ```
+### Pré-requisitos
+
+* Três máquinas virtuais configuradas na mesma sub-rede isolada (`NatNetwork - 10.0.2.0/24`) com visibilidade entre si.
+* Políticas de auditoria avançada (*Account Logon* e *Logon/Logoff*) habilitadas no controlador de domínio.
+* Agente do Wazuh e Sysmon ativos no Windows Server enviando eventos para o servidor SIEM.
+
+---
+
+## Passo 1: Provisionamento do Domínio e Telemetria
+
+Configuração do **Active Directory Domain Services (AD DS)** criando o domínio `corp.local` no servidor `DC01`, seguida da estruturação da Unidade Organizacional (`Empresa`), do usuário padrão (`joao`) e da conta de serviço (`linnyker`) vinculada a um SPN (`MSSQLSvc/DC01.corp.local:1433`).
+
+![Provisionamento AD](images/01-ad-domain-controller-setup.png)
+
+![Usuários e SPN](images/02-ad-users-spn-setup.png)
+
+Em seguida, o **Sysmon** e o **Agente Wazuh 5.0.0** foram instalados no `DC01` para coleta de telemetria em tempo real.
+
+![Agente Wazuh Conectado](images/03-wazuh-agent-connected.png)
+
+---
+
+## Passo 2: Cenário 1 — Força Bruta SMB (Ataque e Bloqueio)
+
+Na estação atacante (Kali Linux), foi disparado um ataque automatizado de força bruta contra o usuário `joao` utilizando `NetExec`:
+
+```bash
+nxc smb 10.0.2.15 -u joao -p senhas.txt
+```
 
 ![Ataque Brute Force Kali](images/04-cenario1-ataque-bruteforce-kali.png)
 
-* **Detecção e Triagem no Wazuh SIEM:** O Wazuh ingeriu os eventos `Event ID 4625` (*Logon Failure*), identificando o IP de origem (`10.0.2.5`), o usuário alvo (`joao`) e mapeando automaticamente a técnica `T1110 (Brute Force)`.
+No painel do **Wazuh SIEM**, os eventos de falha de autenticação (`Event ID 4625`) foram correlacionados, identificando o IP atacante (`10.0.2.5`), a conta alvo (`joao`) e mapeando automaticamente a técnica **MITRE ATT&CK T1110**.
 
 ![Alerta Brute Force Wazuh](images/05-cenario1-alerta-wazuh.png)
-![IOCs IP e Usuario](images/07b-cenario1-iocs-ip-usuario.png)
-![MITRE Mapping](images/07c-cenario1-mitre-mapping.png)
 
-* **Mitigação Aplicada (Blue Team):** Configuração da política **Account Lockout Policy** na *Default Domain Policy* via GPO definindo o bloqueio automático da conta após **3 tentativas inválidas** (`Account lockout threshold = 3`).
-* **Validação da Defesa:** Ao repetir o ataque, a conta foi bloqueada na 4ª tentativa (`STATUS_ACCOUNT_LOCKED_OUT`), impedindo o acesso mesmo quando a wordlist alcançou a senha válida.
+![Triagem IOCs Wazuh](images/07b-cenario1-iocs-ip-usuario.png)
+
+![Mapeamento MITRE Wazuh](images/07c-cenario1-mitre-mapping.png)
+
+### Defesa Aplicada (GPO Account Lockout)
+
+Para mitigar o ataque, foi configurada a política **Account Lockout Policy** na *Default Domain Policy*, bloqueando automaticamente qualquer conta após **3 tentativas inválidas**. Ao repetir o ataque, o acesso foi barrado (`STATUS_ACCOUNT_LOCKED_OUT`) mesmo quando a lista alcançou a senha válida.
 
 ![Ataque Bloqueado Kali](images/06-cenario1-ataque-bloqueado-kali.png)
+
 ![Alerta Lockout Wazuh](images/07-cenario1-alerta-lockout-wazuh.png)
 
 ---
 
-### 🟠 Cenário 2: Kerberoasting (`MITRE ATT&CK T1558.003`)
+## Passo 3: Cenário 2 — Kerberoasting (Extração de TGS e Hardening)
 
-* **Vetor de Ataque:** Enumeração de contas com SPN ativo e solicitação de Ticket Granting Service (TGS) para extração de hash criptografado com algoritmo legado **RC4 (`0x17` / `$krb5tgs$23$`)**, passível de quebra offline.
-* **Execução:**
-  ```bash
-  impacket-GetUserSPNs corp.local/Administrator:'<SENHA>' -dc-ip 10.0.2.15 -request
-  ```
+Utilizando o `impacket-GetUserSPNs`, foi enumerada a conta de serviço `linnyker` e requisitado um ticket de serviço (TGS), obtendo o hash criptografado com algoritmo legado **RC4 (`$krb5tgs$23$`)**, suscetível à quebra offline:
+
+```bash
+impacket-GetUserSPNs corp.local/Administrator:'<SENHA>' -dc-ip 10.0.2.15 -request
+```
 
 ![Kerberoasting Kali](images/08-cenario2-kerberoasting-kali.png)
 
-* **Detecção e Triagem no Wazuh SIEM:** Correlação do evento `Event ID 4769` (*A Kerberos service ticket was requested*) direcionado ao serviço `Linnyker` a partir do IP `10.0.2.5`.
+O **Wazuh SIEM** registrou a solicitação atípica do ticket Kerberos (`Event ID 4769`) direcionada ao serviço `Linnyker` a partir do IP `10.0.2.5`.
 
 ![Alerta Kerberoasting Wazuh](images/09-cenario2-kerberoasting-alerta-wazuh.png)
-![Detalhes Kerberoasting Wazuh](images/09b-cenario2-kerberoasting-detalhes.png)
 
-* **Mitigação Aplicada (Blue Team):** Hardening via GPO em *Network security: Configure encryption types allowed for Kerberos*, desabilitando completamente **DES** e **RC4_HMAC_MD5**, forçando exclusivamente **AES128 / AES256**, além de habilitar o suporte AES na conta de serviço `linnyker`.
-* **Validação da Defesa:** Nova requisição de TGS comprovou a emissão exclusiva de tickets protegidos por **AES256 (`$krb5tgs$18$` / `0x12` - `AES256-CTS-HMAC-SHA1-96`)** tanto no Kali quanto nos logs forenses do Wazuh.
+![Detalhes Forenses Kerberoasting](images/09b-cenario2-kerberoasting-detalhes.png)
+
+### Defesa Aplicada (Desativação de RC4 / AES256)
+
+Via **GPO** (*Network security: Configure encryption types allowed for Kerberos*), foram desabilitadas as criptografias legadas **DES** e **RC4_HMAC_MD5**, forçando exclusivamente **AES128 / AES256**. Na nova tentativa de extração, o controlador de domínio emitiu apenas tickets protegidos por **AES256 (`$krb5tgs$18$` / `0x12`)**, confirmado tanto no Kali quanto nos logs do Wazuh.
 
 ![Defesa AES256 Kali](images/10-cenario2-defesa-aes256-kali.png)
+
 ![Defesa AES256 Wazuh](images/10b-cenario2-defesa-aes256-wazuh.png)
 
 ---
 
-### 🟣 Cenário 3: Dump de Credenciais Remoto / DCSync (`MITRE ATT&CK T1003.006`)
+## Passo 4: Cenário 3 — Dump de Credenciais Remoto / DCSync
 
-* **Vetor de Ataque:** Extração remota das bases locais (SAM / LSA Secrets) e replicação de diretório via protocolo DRSUAPI (**DCSync**) para obtenção dos hashes NTLM de todo o domínio (`NTDS.dit`), incluindo `krbtgt`.
-* **Execução:**
-  ```bash
-  impacket-secretsdump corp.local/Administrator:'<SENHA>'@10.0.2.15
-  ```
+Por fim, foi simulada a extração remota das bases de credenciais locais (**SAM**) e do banco de dados completo do domínio (**NTDS.dit**) via replicação DRSUAPI (**DCSync**):
+
+```bash
+impacket-secretsdump corp.local/Administrator:'<SENHA>'@10.0.2.15
+```
 
 ![SecretsDump Kali](images/11-cenario3-secretsdump-dcsync-kali.png)
 
-* **Detecção e Triagem no Wazuh SIEM:** Identificação de atividade atípica de início de serviços remotos (`RemoteRegistry`) e solicitações anômalas de tickets Kerberos envolvendo a conta de máquina `DC01$` e `Administrator`.
+O **Wazuh SIEM** capturou a ativação remota do serviço `RemoteRegistry` e as requisições anômalas de tickets envolvendo `DC01$` e `Administrator` durante o dump.
 
 ![Alerta DCSync Wazuh](images/12-cenario3-dcsync-alerta-wazuh.png)
 
-* **Mitigação Aplicada (Blue Team):** Inclusão das contas de alto privilégio no grupo de segurança nativo **Protected Users** do Active Directory, bloqueando autenticação legada NTLM pela rede, delegação irrestrita e armazenamento em cache de credenciais.
-* **Validação da Defesa:** Nova tentativa de execução remota via NTLM foi bloqueada pelo Domain Controller e registrada pelo Wazuh como falha de restrição de conta.
+### Defesa Aplicada (Grupo Protected Users)
 
-![Protected Users Setup](images/13-cenario3-defesa-protected-users.png)
+Como mitigação, a conta privilegiada `Administrator` foi inserida no grupo nativo **Protected Users** do Active Directory, bloqueando autenticação legada NTLM pela rede e delegação irrestrita. Ao repetir a tentativa de dump remoto via NTLM, a conexão foi recusada pelo controlador de domínio e registrada no SIEM.
+
+![Grupo Protected Users](images/13-cenario3-defesa-protected-users.png)
+
 ![Bloqueio Protected Users Wazuh](images/13b-cenario3-bloqueio-protected-users-wazuh.png)
-
----
-
-## 🛠️ Tecnologias & Ferramentas Utilizadas
-
-* **SIEM & XDR:** Wazuh 5.0.0 (Manager, Indexer, Dashboard)
-* **Endpoint Telemetry:** Microsoft Sysmon, Windows Advanced Audit Policy
-* **Infraestrutura & Identidade:** Windows Server 2022, Active Directory (AD DS), DNS, Group Policy (GPO)
-* **Ferramentas Ofensivas:** Kali Linux, NetExec (`nxc`), Impacket (`GetUserSPNs`, `secretsdump`)
-* **Virtualização:** Oracle VM VirtualBox
 
 ---
 
