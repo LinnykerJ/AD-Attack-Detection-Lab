@@ -1,4 +1,3 @@
-markdown
 # 🛡️ Active Directory Defense & Attack Lab with Wazuh SIEM & Sysmon
 
 ![Wazuh](https://shields.io)
