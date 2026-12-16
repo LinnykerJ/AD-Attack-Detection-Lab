@@ -123,6 +123,4 @@ Ativação das Políticas de Auditoria Avançada (*Kerberos Authentication Servi
 
 ---
 
-## 👨‍💻 Autor
-
-Desenvolvido por **Linnyker**
+> ⚡ *"Onde o código encontra o comportamento humano, a engenharia mais complexa de segurança ainda se resolve na psicologia de um único clique."*
