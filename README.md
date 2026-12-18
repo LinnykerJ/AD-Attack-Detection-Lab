@@ -15,7 +15,7 @@
 </div>
 
 <p align="center">
-  <sub><b>Aviso Ético:</b> Projeto desenvolvido exclusivamente para fins educacionais e pesquisa em segurança defensiva/ofensiva em ambiente isolado. Não utilize estas técnicas em redes sem autorização explícita.</sub>
+  <i><b>Aviso Ético:</b> Projeto desenvolvido exclusivamente para fins educacionais e pesquisa em segurança defensiva/ofensiva em ambiente isolado. Não utilize estas técnicas em redes sem autorização explícita.</i>
 </p>
 
 ---
