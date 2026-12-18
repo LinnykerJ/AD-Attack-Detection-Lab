@@ -122,9 +122,13 @@ O **Wazuh SIEM** registrou a solicitação atípica do ticket Kerberos (`Event I
   <img src="images/09-cenario2-kerberoasting-alerta-wazuh.png" alt="Alerta Kerberoasting Wazuh" width="80%" />
 </p>
 
-<p align="center">
-  <img src="images/09b-cenario2-kerberoasting-detalhes.png" alt="Detalhes Forenses Kerberoasting" width="80%" />
-</p>
+<details>
+  <summary>🔍 <b>Ver detalhes forenses (Event ID 4769 e SPN alvo)</b></summary>
+  <br>
+  <p align="center">
+    <img src="images/09b-cenario2-kerberoasting-detalhes.png" alt="Detalhes Forenses Kerberoasting" width="60%" />
+  </p>
+</details>
 
 
 ### Defesa Aplicada (Desativação de RC4 / AES256)
