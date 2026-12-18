@@ -18,6 +18,8 @@
   > **Aviso Ético:** Projeto desenvolvido exclusivamente para fins educacionais e pesquisa em segurança defensiva/ofensiva em ambiente isolado. Não utilize estas técnicas em redes sem autorização explícita.
 </div>
 
+---
+
 ## 📊 Resumo Executivo (Matriz Purple Team)
 
 Cada cenário deste laboratório executa o ciclo completo de engenharia de detecção: **Exploração → Triagem Forense no SIEM → Hardening → Validação de Bloqueio**.
