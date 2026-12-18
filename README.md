@@ -45,12 +45,16 @@ Para cada cenário, o fluxo segue o ciclo completo: **Exploração -> Detecção
 
 Configuração do **Active Directory Domain Services (AD DS)** criando o domínio `corp.local` no servidor `DC01`, seguida da estruturação da Unidade Organizacional (`Empresa`), do usuário padrão (`joao`) e da conta de serviço (`linnyker`) vinculada a um SPN (`MSSQLSvc/DC01.corp.local:1433`).
 
-<p align="center">
-  <img src="images/02-ad-users-spn-setup.png" alt="Usuários e SPN" width="48%" />
-  &nbsp;
-   <img src="images/01-ad-domain-controller-setup.png" alt="Provisionamento AD" width="48%" />
-  
-</p>
+<table>
+  <tr>
+    <td align="center" valign="middle">
+      <img src="images/01-ad-domain-controller-setup.png" alt="Provisionamento AD" height="240" />
+    </td>
+    <td align="center" valign="middle">
+      <img src="images/02-ad-users-spn-setup.png" alt="Usuários e SPN" height="240" />
+    </td>
+  </tr>
+</table>
 
 Em seguida, o **Sysmon** e o **Agente Wazuh 5.0.0** foram instalados no `DC01` para coleta de telemetria em tempo real.
 
