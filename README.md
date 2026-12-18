@@ -15,7 +15,6 @@
 </div>
 
 > **Aviso Ético:** Projeto desenvolvido exclusivamente para fins educacionais e pesquisa em segurança defensiva/ofensiva em ambiente isolado. Não utilize estas técnicas em redes sem autorização explícita.
-> 
 ---
 
 ## 📊 Resumo Executivo (Matriz Purple Team)
