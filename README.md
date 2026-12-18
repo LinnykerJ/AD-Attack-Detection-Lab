@@ -67,15 +67,23 @@ Na estação atacante (Kali Linux), foi disparado um ataque automatizado de for�
 nxc smb 10.0.2.15 -u joao -p senhas.txt
 ```
 
-![Ataque Brute Force Kali](images/04-cenario1-ataque-bruteforce-kali.png)
+<p align="center">
+  <img src="images/04-cenario1-ataque-bruteforce-kali.png" alt="Ataque Brute Force Kali" width="80%" />
+</p>
 
 No painel do **Wazuh SIEM**, os eventos de falha de autenticação (`Event ID 4625`) foram correlacionados, identificando o IP atacante (`10.0.2.5`), a conta alvo (`joao`) e mapeando automaticamente a técnica **MITRE ATT&CK T1110**.
 
-![Alerta Brute Force Wazuh](images/05-cenario1-alerta-wazuh.png)
+<p align="center">
+  <img src="images/05-cenario1-alerta-wazuh.png" alt="Alerta Brute Force Wazuh" width="80%" />
+</p>
 
-![Triagem IOCs Wazuh](images/07b-cenario1-iocs-ip-usuario.png)
+<p align="center">
+  <img src="images/07b-cenario1-iocs-ip-usuario.png" alt="Triagem IOCs Wazuh" width="80%" />
+</p>
 
-![Mapeamento MITRE Wazuh](images/07c-cenario1-mitre-mapping.png)
+<p align="center">
+  <img src="images/07c-cenario1-mitre-mapping.png" alt="Mapeamento MITRE Wazuh" width="80%" />
+</p>
 
 ### Defesa Aplicada (GPO Account Lockout)
 
