@@ -126,9 +126,14 @@ O **Wazuh SIEM** registrou a solicitação atípica do ticket Kerberos (`Event I
 
 Via **GPO** (*Network security: Configure encryption types allowed for Kerberos*), foram desabilitadas as criptografias legadas **DES** e **RC4_HMAC_MD5**, forçando exclusivamente **AES128 / AES256**. Na nova tentativa de extração, o controlador de domínio emitiu apenas tickets protegidos por **AES256 (`$krb5tgs$18$` / `0x12`)**, confirmado tanto no Kali quanto nos logs do Wazuh.
 
-![Defesa AES256 Kali](images/10-cenario2-defesa-aes256-kali.png)
+<p align="center">
+  <img src="images/10-cenario2-defesa-aes256-kali.png" alt="Defesa AES256 Kali" width="80%" />
+</p>
 
-![Defesa AES256 Wazuh](images/10b-cenario2-defesa-aes256-wazuh.png)
+<p align="center">
+  <img src="images/10b-cenario2-defesa-aes256-wazuh.png" alt="Defesa AES256 Wazuh" width="80%" />
+</p>
+
 
 ---
 
