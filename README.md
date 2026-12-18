@@ -113,9 +113,14 @@ impacket-GetUserSPNs corp.local/Administrator:'<SENHA>' -dc-ip 10.0.2.15 -reques
 
 O **Wazuh SIEM** registrou a solicitação atípica do ticket Kerberos (`Event ID 4769`) direcionada ao serviço `Linnyker` a partir do IP `10.0.2.5`.
 
-![Alerta Kerberoasting Wazuh](images/09-cenario2-kerberoasting-alerta-wazuh.png)
+<p align="center">
+  <img src="images/09-cenario2-kerberoasting-alerta-wazuh.png" alt="Alerta Kerberoasting Wazuh" width="80%" />
+</p>
 
-![Detalhes Forenses Kerberoasting](images/09b-cenario2-kerberoasting-detalhes.png)
+<p align="center">
+  <img src="images/09b-cenario2-kerberoasting-detalhes.png" alt="Detalhes Forenses Kerberoasting" width="80%" />
+</p>
+
 
 ### Defesa Aplicada (Desativação de RC4 / AES256)
 
