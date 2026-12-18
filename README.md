@@ -49,10 +49,10 @@ Configuração do **Active Directory Domain Services (AD DS)** criando o domíni
   <table>
     <tr>
       <td align="center" valign="middle">
-        <img src="images/01-ad-domain-controller-setup.png" alt="Provisionamento AD" height="240" />
+        <img src="images/02-ad-users-spn-setup.png" alt="Usuários e SPN" height="240" />
       </td>
       <td align="center" valign="middle">
-        <img src="images/02-ad-users-spn-setup.png" alt="Usuários e SPN" height="240" />
+        <img src="images/01-ad-domain-controller-setup.png" alt="Provisionamento AD" height="240" />
       </td>
     </tr>
   </table>
