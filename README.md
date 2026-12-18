@@ -77,18 +77,23 @@ No painel do **Wazuh SIEM**, os eventos de falha de autenticação (`Event ID 46
   <img src="images/05-cenario1-alerta-wazuh.png" alt="Alerta Brute Force Wazuh" width="80%" />
 </p>
 
-<div align="center">
-  <table width="80%">
-    <tr>
-      <td width="50%" align="center" valign="middle">
-        <img src="images/07b-cenario1-iocs-ip-usuario.png" alt="Triagem IOCs Wazuh" width="100%" />
-      </td>
-      <td width="50%" align="center" valign="middle">
-        <img src="images/07c-cenario1-mitre-mapping.png" alt="Mapeamento MITRE Wazuh" width="100%" />
-      </td>
-    </tr>
-  </table>
-</div>
+<details>
+  <summary>🔍 <b>Ver detalhes forenses (IOCs e Mapeamento MITRE ATT&CK)</b></summary>
+  <br>
+  <div align="center">
+    <table width="80%">
+      <tr>
+        <td width="50%" align="center" valign="middle">
+          <img src="images/07b-cenario1-iocs-ip-usuario.png" alt="Triagem IOCs Wazuh" width="100%" />
+        </td>
+        <td width="50%" align="center" valign="middle">
+          <img src="images/07c-cenario1-mitre-mapping.png" alt="Mapeamento MITRE Wazuh" width="100%" />
+        </td>
+      </tr>
+    </table>
+  </div>
+</details>
+
 
 
 ### Defesa Aplicada (GPO Account Lockout)
