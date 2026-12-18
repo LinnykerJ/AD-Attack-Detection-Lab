@@ -5,10 +5,11 @@
 **Simulação de vetores reais de comprometimento de identidade, detecção em tempo real via SIEM/Sysmon e remediação via GPO.**
 
 <p>
-  <img src="https://shields.io" alt="Wazuh" />
-  <img src="https://shields.io" alt="Active Directory" />
-  <img src="https://shields.io" alt="MITRE ATT&CK" />
-  <img src="https://shields.io" alt="Kali Linux" />
+  <code>Wazuh 5.0</code> &nbsp;•&nbsp;
+  <code>Active Directory</code> &nbsp;•&nbsp;
+  <code>MITRE ATT&CK</code> &nbsp;•&nbsp;
+  <code>Kali Linux</code> &nbsp;•&nbsp;
+  <code>Sysmon</code>
 </p>
 
 </div>
