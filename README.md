@@ -139,10 +139,13 @@ Via **GPO** (*Network security: Configure encryption types allowed for Kerberos*
   <img src="images/10-cenario2-defesa-aes256-kali.png" alt="Defesa AES256 Kali" width="80%" />
 </p>
 
-<p align="center">
-  <img src="images/10b-cenario2-defesa-aes256-wazuh.png" alt="Defesa AES256 Wazuh" width="80%" />
-</p>
-
+<details>
+  <summary>🔍 <b>Ver detalhes forenses (Validação da criptografia AES256 / 0x12 no Wazuh)</b></summary>
+  <br>
+  <p align="center">
+    <img src="images/10b-cenario2-defesa-aes256-wazuh.png" alt="Defesa AES256 Wazuh" width="60%" />
+  </p>
+</details>
 
 ---
 
