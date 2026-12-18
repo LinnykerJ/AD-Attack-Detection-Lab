@@ -5,7 +5,7 @@
 **Simulação de vetores reais de comprometimento de identidade, detecção em tempo real via SIEM/Sysmon e remediação via GPO.**
 
 <p>
-  <code>Wazuh 5.0</code> &nbsp;•&nbsp;
+  <code>Wazuh </code> &nbsp;•&nbsp;
   <code>Active Directory</code> &nbsp;•&nbsp;
   <code>MITRE ATT&CK</code> &nbsp;•&nbsp;
   <code>Kali Linux</code> &nbsp;•&nbsp;
